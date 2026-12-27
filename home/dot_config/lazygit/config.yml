@@ -53,9 +53,12 @@ git:
   mainBranches:
     - main
   # --pretty=medium minus the message body: commit, author, date, subject.
-  branchLogCmd: 'git log --graph --color=always --abbrev-commit --decorate --date=iso --pretty="tformat:%C(yellow)commit %h%C(reset)%C(auto)%d%C(reset)%nAuthor: %an <%ae>%nDate:   %ad%n%n    %s%n" {{branchName}} --'
-  allBranchesLogCmds:
-    - 'git log --all --graph --color=always --abbrev-commit --decorate --date=iso --pretty="tformat:%C(yellow)commit %h%C(reset)%C(auto)%d%C(reset)%nAuthor: %an <%ae>%nDate:   %ad%n%n    %s%n"'
+  branchLogs:
+    - customLogCommand: 'git log --graph --color=always --abbrev-commit --decorate --date=iso --pretty="tformat:%C(yellow)commit %h%C(reset)%C(auto)%d%C(reset)%nAuthor: %an <%ae>%nDate:   %ad%n%n    %s%n" {{branchName}} --'
+    - {}
+  allBranchesLogs:
+    - customLogCommand: 'git log --all --graph --color=always --abbrev-commit --decorate --date=iso --pretty="tformat:%C(yellow)commit %h%C(reset)%C(auto)%d%C(reset)%nAuthor: %an <%ae>%nDate:   %ad%n%n    %s%n"'
+    - {}
   diffRenderers:
     # Inherits [delta] from ~/.gitconfig; these flags are lazygit-only. `--dark`
     # because delta's background detection misfires here, `--paging=never`
@@ -106,10 +109,7 @@ customCommands:
   # Not <c-o>: that shadows the built-in copyToClipboard in these panels.
   - key: '<c-g>'
     command: >-
-      python3 "${XDG_CONFIG_HOME:-$HOME/.config}/lazygit/scripts/create-pr.py"
-      {{if .Form.BodyFile}}--body-file {{.Form.BodyFile | quote}}{{end}}
-      --reviewer {{.Form.Reviewer | quote}}
-      -- {{.Form.Title | quote}} {{.Form.Description | quote}} {{.Form.Base | quote}}
+      python3 "${XDG_CONFIG_HOME:-$HOME/.config}/lazygit/scripts/create-pr.py" {{if .Form.BodyFile}}--body-file {{.Form.BodyFile | quote}}{{end}} --reviewer {{.Form.Reviewer | quote}} -- {{.Form.Title | quote}} {{.Form.Description | quote}} {{.Form.Base | quote}}
     context: 'localBranches, files'
     description: 'Create PR with GitHub CLI'
     prompts:
