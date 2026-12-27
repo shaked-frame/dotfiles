@@ -130,6 +130,24 @@ for _, key in ipairs({ '<2-LeftMouse>', '<C-LeftMouse>' }) do
   )
 end
 
+-- Without 'wrap' the built-in wheel slides the view until the longest visible
+-- line has left the window, even when every line fits.
+local scroll_right_if_cut_off = function()
+  local win = vim.fn.getmousepos().winid
+  local info = vim.fn.getwininfo(win ~= 0 and win or vim.api.nvim_get_current_win())[1]
+  local last_col = info.leftcol + info.width - info.textoff
+  for lnum = info.topline, info.botline do
+    if vim.fn.virtcol({ lnum, '$' }, false, info.winid) - 1 > last_col then return '<ScrollWheelRight>' end
+  end
+  return ''
+end
+vim.keymap.set(
+  { 'n', 'x', 'i' },
+  '<ScrollWheelRight>',
+  scroll_right_if_cut_off,
+  { expr = true, desc = 'Scroll right while a line is cut off' }
+)
+
 vim.keymap.set({ 'n', 't' }, '<C-h>', function() Config.Splits.navigate('h') end, { desc = 'Go to left window/pane' })
 vim.keymap.set({ 'n', 't' }, '<C-j>', function() Config.Splits.navigate('j') end, { desc = 'Go to lower window/pane' })
 vim.keymap.set({ 'n', 't' }, '<C-k>', function() Config.Splits.navigate('k') end, { desc = 'Go to upper window/pane' })
