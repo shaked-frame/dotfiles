@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "windows" -}}
+# Windows twin of run_onchange_after_install-mason.sh.tmpl.
+if (-not (Get-Command nvim -ErrorAction SilentlyContinue)) { exit 0 }
+nvim --headless -u NONE -l {{ joinPath .chezmoi.workingTree "scripts/install-mason.lua" | quote }}{{ range .packages.mason }} {{ . | quote }}{{ end }}
+if ($LASTEXITCODE) { Write-Warning 'install-mason: some packages failed (see above)' }
+exit 0
+{{ end -}}

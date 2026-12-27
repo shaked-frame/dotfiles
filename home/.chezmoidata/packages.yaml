@@ -3,6 +3,22 @@
 # never uninstalls (remove those by hand with `brew uninstall`).
 # Tap-qualified names (`owner/tap/name`) tap their repo automatically.
 packages:
+  # Neovim's language servers and formatters, on every OS: Mason package names,
+  # installed by `run_onchange_after_install-mason.*`. Remove with `:MasonUninstall`.
+  mason:
+    - bash-language-server
+    - copilot-language-server
+    - css-lsp
+    - harper-ls
+    - json-lsp
+    - lua-language-server
+    - oxfmt
+    - oxlint
+    - shfmt # bash-language-server formats with it
+    - stylua
+    - tailwindcss-language-server
+    - tsc
+    - yaml-language-server
   darwin:
     brews:
       # Shell

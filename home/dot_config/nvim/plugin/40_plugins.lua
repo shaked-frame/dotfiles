@@ -117,6 +117,8 @@ now_if_args(function()
     'tsc', -- TypeScript 7; lspconfig's 'tsgo' is a deprecated alias
     'tailwindcss',
     'jsonls',
+    'cssls',
+    'yamlls',
     'copilot',
     'harper_ls',
     'oxlint',
@@ -146,7 +148,8 @@ later(function()
       json = { 'oxfmt' },
       jsonc = { 'oxfmt' },
       toml = { 'oxfmt' },
-      markdown = { 'prettierd' },
+      css = { 'oxfmt' },
+      markdown = { 'oxfmt' },
     },
   })
   Config.conform_ready = true -- Turns on format on save ('10_options.lua')

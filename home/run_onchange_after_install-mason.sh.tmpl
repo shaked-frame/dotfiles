@@ -1,0 +1,14 @@
+{{- if ne .chezmoi.os "windows" -}}
+#!/bin/sh
+# Neovim's language servers and formatters. chezmoi re-runs this whenever
+# `packages.mason` in .chezmoidata/packages.yaml changes. A failed download must
+# not abort `chezmoi apply`.
+set -eu
+{{ if eq .chezmoi.os "linux" }}
+# Homebrew on Linux (WSL) lives outside PATH until shellenv runs.
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{ end }}
+command -v nvim >/dev/null 2>&1 || exit 0
+nvim --headless -u NONE -l {{ joinPath .chezmoi.workingTree "scripts/install-mason.lua" | quote }}{{ range .packages.mason }} {{ . | quote }}{{ end }} ||
+  echo 'install-mason: some packages failed (see above)' >&2
+{{ end -}}

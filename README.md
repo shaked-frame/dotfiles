@@ -55,15 +55,16 @@ Installed by hand, because their own installers or updaters own them:
 
 - Zed, Cursor, kitty, TablePlus, Rex and Herdr (with its `vim-herdr-navigation`
   plugin, which `home/dot_config/herdr/config.toml` binds to `ctrl+h/j/k/l`).
-- Neovim's language servers and formatters, through `:Mason`:
-  `bash-language-server`, `copilot-language-server`, `harper-ls`,
-  `lua-language-server`, `oxfmt`, `oxlint`, `prettierd`, `stylua`,
-  `tailwindcss-language-server`, `tsc`, `vscode-json-language-server`.
+
+`packages.mason` in the same file lists Neovim's language servers and
+formatters. `home/run_onchange_after_install-mason.sh.tmpl` installs the missing
+ones through Mason; update them with `:Mason`.
 
 ## Tool versions (mise)
 
 chezmoi only places config files. Language runtimes and CLI versions are
-mise's job: `~/frame` pins its toolchain in its own `mise.toml`. No global mise
+mise's job: `~/frame` pins its toolchain in its own `mise.toml`. Outside a tree
+whose `mise.toml` pins Node, `.zshrc` takes Node from fnm instead. No global mise
 config is managed here yet; see `docs/adr/0001-chezmoi-over-stow.md` for where
 it would go.
 

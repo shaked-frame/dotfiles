@@ -34,5 +34,6 @@ AppData
 .local/bin
 # The POSIX run scripts; PowerShell twins live next to them
 bat-cache.sh
+install-mason.sh
 install-packages.sh
 {{- end }}

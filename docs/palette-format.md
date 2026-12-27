@@ -21,7 +21,7 @@ change a theme, rerun the script and walk the by-hand rows:
 
 | Scope | Formatter | Owner |
 | ----- | --------- | ----- |
-| js/ts/json/jsonc/toml in nvim; lua; markdown | `oxfmt`; `stylua`; `prettierd`, all via conform.nvim (LSP fallback) | `home/dot_config/nvim/plugin/40_plugins.lua`; triggered by `10_options.lua` BufWritePre, guarded by `Config.conform_ready` |
+| js/ts/json/jsonc/toml/css/markdown in nvim; lua | `oxfmt`; `stylua`, all via conform.nvim (LSP fallback) | `home/dot_config/nvim/plugin/40_plugins.lua`; triggered by `10_options.lua` BufWritePre, guarded by `Config.conform_ready` |
 | diagnostics in nvim | `oxlint --lsp` as language server | `plugin/40_plugins.lua` `vim.lsp.enable` |
 | Zed | none: `format_on_save` is off, except Markdown, which saves with `"formatter": "none"` | `home/dot_config/zed/settings.json` |
 
