@@ -201,9 +201,9 @@
   "vim.statusBarColors.visualblock": "#c678dd",
   "vim.statusBarColors.replace": "#e06c75",
   "workbench.colorCustomizations": {
-    "statusBar.background": "#98c379",
-    "statusBar.noFolderBackground": "#98c379",
-    "statusBar.debuggingBackground": "#98c379",
+    "statusBar.background": "#519aba",
+    "statusBar.noFolderBackground": "#519aba",
+    "statusBar.debuggingBackground": "#519aba",
     "statusBar.foreground": "#ffffff",
     "statusBar.debuggingForeground": "#ffffff",
     "[Solarized Osaka]": {
@@ -247,7 +247,7 @@
       "list.activeSelectionBackground": "#073642",
       "list.hoverBackground": "#04232c"
     },
-    "statusBarItem.prominentBackground": "#98c379",
+    "statusBarItem.prominentBackground": "#519aba",
     "statusBarItem.prominentForeground": "#ffffff"
   },
   "editor.tokenColorCustomizations": {
