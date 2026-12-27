@@ -233,8 +233,6 @@ path=(
 
 # ── Tools and prompt ──────────────────────────────────────────────────────────
 
-(( $+commands[fnm] )) && eval "$(fnm env --use-on-cd)"
-
 export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/fzfrc"
 # Guard: re-running stacks zle wrappers.
 (( $+functions[fzf-history-widget] )) || eval "$(fzf --zsh)"
@@ -281,6 +279,26 @@ alias pi="$HOME/.local/share/fnm/node-versions/v24.12.0/installation/bin/pi"
 [[ -f "$HOME/.local/share/frm/completions/pnpm.zsh" ]] && source "$HOME/.local/share/frm/completions/pnpm.zsh"
 
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
+
+# Node comes from mise where a mise.toml pins it (frame and its worktrees), from
+# fnm everywhere else. After `mise activate`, whose shims would hide fnm's node.
+if (( $+commands[fnm] )); then
+  eval "$(fnm env)"
+  _node_manager() {
+    local dir=$PWD
+    path=("${(@)path:#$FNM_MULTISHELL_PATH/bin}")
+    while [[ $dir != / ]]; do
+      [[ -f $dir/mise.toml && $'\n'$(<$dir/mise.toml) == *$'\n'node(| )=* ]] && return
+      dir=${dir:h}
+    done
+    path=("$FNM_MULTISHELL_PATH/bin" $path)
+    [[ -f .node-version || -f .nvmrc || -f package.json ]] && fnm use --silent-if-unchanged
+    return 0
+  }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook chpwd _node_manager
+  _node_manager
+fi
 
 # Ahead of everything the tools above prepended.
 path=("$HOME/.local/bin" $path)
