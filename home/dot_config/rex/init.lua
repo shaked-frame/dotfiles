@@ -4,8 +4,8 @@
 -- API terms: a tab is a session "window", a pane is a "block", a floating pane
 -- is a "layer".
 --
--- Every Rex key is a ctrl+alt chord. Hyper belongs to Raycast, except the keys
--- Rex only forwards to Neovim: Hyper+6/7/8/9, \ and p.
+-- Every Rex key is a ctrl+alt chord, except alt+cmd+i. Hyper belongs to Raycast,
+-- except the keys Rex only forwards to Neovim: Hyper+6/7/8/9, \ and p.
 
 local T = "com.superlogical.terminal"
 local SHELL = "com.superlogical.terminal.shell"
@@ -69,11 +69,12 @@ local function active_window()
 	end
 end
 
---- Every block in the tiled layer(s) of a window.
-local function window_blocks(w)
+--- Every block in the tiled layer(s) of a window, and with `floats` those in its
+--- floating panes too.
+local function window_blocks(w, floats)
 	local out = {}
 	for _, layer in ipairs(w and w.layers or {}) do
-		if layer.kind == "tiled" then
+		if layer.kind == "tiled" or floats then
 			for _, b in ipairs(layer.blocks or {}) do
 				table.insert(out, b)
 			end
@@ -334,6 +335,36 @@ rex.action({
 })
 rex.bind("ctrl+alt+o", "scratch")
 
+-- Focus this tab's float, restoring it if minimized; directional focus skips
+-- floats. With several, each press goes to the next. Paired with Rex's own
+-- alt+cmd+m (minimize), hence not a ctrl+alt chord.
+rex.action({
+	name = "focus_float",
+	title = "Focus Floating Pane",
+	run = function()
+		local win = active_window()
+		local floats, current = {}, 0
+		for _, layer in ipairs(win.layers or {}) do
+			local b = layer.kind == "floating" and (layer.blocks or {})[1]
+			if b then
+				table.insert(floats, b.block_id)
+			end
+		end
+		-- Focusing can raise a layer, so order by id to keep the cycle stable.
+		table.sort(floats)
+		for i, id in ipairs(floats) do
+			if id == win.focused_block_id then
+				current = i
+			end
+		end
+		if #floats == 0 then
+			error("no floating pane in this tab", 0)
+		end
+		must(rex.session.focus_block({ block_id = floats[current % #floats + 1] }))
+	end,
+})
+rex.bind("alt+cmd+i", "focus_float")
+
 -- The pane's screen and scrollback, in a floating Neovim.
 rex.action({
 	name = "edit_scrollback",
@@ -369,8 +400,9 @@ rex.action({
 })
 rex.bind("ctrl+alt+a", "agent_split")
 
--- Agent panes in this session, those in the caller's tab first (`here`). Read by
--- Neovim (nvim/lua/config/host.lua) through `rex do list_agents --json`.
+-- Agent panes in this session, floating ones included, those in the caller's tab
+-- first (`here`). Read by Neovim (nvim/lua/config/host.lua) through
+-- `rex do list_agents --json`.
 rex.action({
 	name = "list_agents",
 	title = "List Agent Panes",
@@ -379,7 +411,7 @@ rex.action({
 		local view = must(rex.session.view({}))
 		local here, elsewhere = {}, {}
 		for _, w in ipairs(view.windows) do
-			local blocks = window_blocks(w)
+			local blocks = window_blocks(w, true)
 			local in_tab = false
 			for _, b in ipairs(blocks) do
 				if b.block_id == ctx.block_id then

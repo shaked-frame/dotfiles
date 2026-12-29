@@ -3,7 +3,8 @@
 Every key set in `init.lua`, plus the Neovim keys that work with Rex.
 Check what is loaded with `rex keymap`.
 
-No prefix key: every Rex key is a `ctrl+alt` chord. `Hyper` (the Voyager key,
+No prefix key: every Rex key is a `ctrl+alt` chord, except `option+cmd+i`, which
+pairs with Rex's own `option+cmd+m`. `Hyper` (the Voyager key,
 cmd+ctrl+alt+shift) is left to Raycast, except the few keys Rex forwards to
 Neovim.
 
@@ -25,6 +26,8 @@ Neovim.
 | `ctrl+alt+x` | Close pane |
 | `ctrl+alt+z` | Zoom pane (toggle) |
 | `ctrl+alt+f` | Turn the pane into a floating pane |
+| `option+cmd+i` | Focus the tab's floating pane, restoring it if minimized. With several, press again for the next |
+| `option+cmd+m` | Minimize the floating pane (Rex default) |
 | `ctrl+alt+shift+h` / `j` / `k` / `l` | Move the pane in that direction |
 | `Hyper+6` / `7` / `8` / `9` | Resize: move the border left / up / down / right (hold to repeat). In Neovim it resizes nvim windows first, then the Rex pane when there's no nvim split that way |
 | `ctrl+alt+r` | Resize mode (see below) |
